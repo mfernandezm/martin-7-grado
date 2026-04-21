@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Matemáticas 7 - Zero to Hero</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="bg-particles">
+      <div class="blob-blue"></div><div class="blob-pink"></div><div class="blob-green"></div>
+      <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div>
+      <div class="planet planet-1"></div><div class="planet planet-2"></div><div class="planet planet-3"></div>
+      <div class="nebula" style="top:20%; left:30%; width:300px; height:300px; background:var(--accent-cyan);"></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="certModal">
+    <div class="certificate">
+      <div class="cert-icon">🚀🏅</div>
+      <h2>¡Nivel 7 Desbloqueado!</h2>
+      <p>Certificamos oficialmente al héroe estelar</p>
+      <div class="cert-name">Juan Martín</div>
+      <p>Por dominar en su totalidad el <strong>Currículo de Matemáticas Avanzadas (7mo Grado)</strong></p>
+      <p style="margin-top: 15px; color: var(--accent-cyan);">20/20 Desafíos Superados</p>
+      <div id="cert-health-bar" class="health-blocks" style="justify-content:center; margin:15px 0;"></div>
+      <p>Distinción de Salud: <strong id="cert-score" style="color:var(--accent-yellow); font-size:1.2em;">100</strong> / 100</p>
+      <p style="font-size: 0.9em; margin-top:5px;">Fallos reportados: <strong id="cert-mistakes" style="color:var(--accent-pink);">0</strong></p>
+      <p id="cert-date" style="font-size: 0.9em; margin-top:20px; opacity:0.6;"></p>
+      <button id="cert-retry-btn" class="cert-btn" style="background:var(--accent-blue); color:#fff; margin-top:20px; display:none;" onclick="resetGame()">Empezar de Nuevo</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="certificate danger">
+      <div class="cert-icon" style="font-size:4rem; margin-bottom:10px;">💀</div>
+      <h2 style="color:var(--accent-pink);">¡Salud Crítica!</h2>
+      <p>Has recibido demasiado daño y te has quedado sin energía estelar.</p>
+      <div id="gameover-health-bar" class="health-blocks" style="justify-content:center; margin:20px 0;"></div>
+      <p>La simulación ha fallado.</p>
+      <button class="cert-btn" style="background:var(--accent-pink); color:#fff;" onclick="resetGame()">Reiniciar Misión</button>
+    </div>
+  </div>
+  <button class="sidebar-toggle" onclick="toggleSidebar()">◀</button>
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Matemáticas</h2>
+        <div class="sub">7 Grado PWA</div>
+      </div>
+      <div class="sidebar-level">Nivel 1: Racionales</div>
+      <div class="sidebar-item" onclick="goToSection(0)">
+        <span class="section-num">1</span>
+        <span class="title">Suma y Resta de Negativos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(1)">
+        <span class="section-num">2</span>
+        <span class="title">Ley de Signos en Multiplicación</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(2)">
+        <span class="section-num">3</span>
+        <span class="title">División de Enteros</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(3)">
+        <span class="section-num">4</span>
+        <span class="title">Fracciones Básicas</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(4)">
+        <span class="section-num">5</span>
+        <span class="title">Mínimo Común Múltiplo (MCM)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(5)">
+        <span class="section-num">6</span>
+        <span class="title">Suma y Resta de Fracciones</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(6)">
+        <span class="section-num">7</span>
+        <span class="title">Multiplicación de Fracciones</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 2: Finanzas Pro</div>
+      <div class="sidebar-item" onclick="goToSection(7)">
+        <span class="section-num">1</span>
+        <span class="title">Razones</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(8)">
+        <span class="section-num">2</span>
+        <span class="title">Regla de Tres Simple</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(9)">
+        <span class="section-num">3</span>
+        <span class="title">El rey Porcentaje (%)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(10)">
+        <span class="section-num">4</span>
+        <span class="title">Calculando Descuentos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 3: Álgebra 1</div>
+      <div class="sidebar-item" onclick="goToSection(11)">
+        <span class="section-num">1</span>
+        <span class="title">Variables y Letras</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(12)">
+        <span class="section-num">2</span>
+        <span class="title">Términos Semejantes</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(13)">
+        <span class="section-num">3</span>
+        <span class="title">Balanceando la Balanza</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(14)">
+        <span class="section-num">4</span>
+        <span class="title">In-Ecuaciones Básicas</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 4: Geometría</div>
+      <div class="sidebar-item" onclick="goToSection(15)">
+        <span class="section-num">1</span>
+        <span class="title">El Círculo</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(16)">
+        <span class="section-num">2</span>
+        <span class="title">El Misterio de Pi (π)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(17)">
+        <span class="section-num">3</span>
+        <span class="title">Área de Círculos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(18)">
+        <span class="section-num">4</span>
+        <span class="title">Ángulos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(19)">
+        <span class="section-num">5</span>
+        <span class="title">Volumen de Prismas</span>
+        <span class="status-icon"></span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-text">0/20 módulos finalizados</span>
+        </div>
+        <div class="progress-dots"></div>
+      </div>
+      <div class="power-bar-container" id="power-bar">
+        <div class="heart-icon">♥</div>
+        <div class="health-blocks" id="health-blocks-container"></div>
+      </div>
+      <div class="container">
+        <header class="hero">
+          <h1>Matemáticas: 7mo Grado</h1>
+          <div class="subtitle">Crackea el álgebra, las fracciones complejas y el temido Pi. Tú tienes el control.</div>
+          <div class="team-badge">Juan Martín - Math Hero</div>
+        </header>
+        <div class="section" id="s1_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_1</span> Suma y Resta de Negativos</h2>
+            <h3>Buscando el equilibrio</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Imagina que usar números negativos es como deber dinero o bajar pisos en un ascensor. Si estás en el piso -3 y de repente subes 5 pisos, cruzas el cero (la planta baja) y llegas a terreno positivo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_1">
+            <h3>🎯 Desafío Lógico 1_1</h3>
+            <p>Si la temperatura en Moscú es de -8°C y de repente baja 4°C más durante la noche, ¿cuál es la temperatura final?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'a')" data-fb="¡Cuidado! Bajó más, no subió.">
+                <span class="opt-letter">A</span>
+                -4°C
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'b')" data-fb="¡Exacto Martín! Bajas 4 escalones negativos más.">
+                <span class="opt-letter">B</span>
+                -12°C
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'c')" data-fb="Sumaste, pero ignoraste los números bajo cero.">
+                <span class="opt-letter">C</span>
+                12°C
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_1">
+            <button class="next-btn" onclick="goToSection(1)">Próxima Misión: Ley de Signos en Multiplicación →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_2</span> Ley de Signos en Multiplicación</h2>
+            <h3>El enemigo de mi enemigo...</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>...es mi amigo. Cuando multiplicas o divides, los signos se comportan distinto a las sumas. Dos cosas positivas hacen algo positivo, y sospechosamente, dos cosas negativas que se chocan se vuelven positivas.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_2">
+            <h3>🎯 Desafío Lógico 1_2</h3>
+            <p>¿Cuál es el resultado de resolver la operación: (-5) × (-6)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'a')" data-fb="Negativo por negativo da positivo.">
+                <span class="opt-letter">A</span>
+                -30
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'b')" data-fb="Eso sería si estuvieras sumándolos.">
+                <span class="opt-letter">B</span>
+                11
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'c')" data-fb="¡Perfecto! El amigo de tu amigo (y el enemigo de tu enemigo) es positivo.">
+                <span class="opt-letter">C</span>
+                30
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_2">
+            <button class="next-btn" onclick="goToSection(2)">Próxima Misión: División de Enteros →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_3</span> División de Enteros</h2>
+            <h3>Repartiendo la deuda</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La división comparte las reglas mágicas de la multiplicación. Si repartes una gran deuda (negativa) entre muchas personas (positivas), cada deuda individual sigue siendo deuda (negativa).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_3">
+            <h3>🎯 Desafío Lógico 1_3</h3>
+            <p>Resolviendo la expresión: (-45) ÷ 9. ¿Qué obtenemos?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'a')" data-fb="Negativo entre positivo da negativo.">
+                <span class="opt-letter">A</span>
+                5
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'b')" data-fb="¡Muy bien Martín! Repartes deuda.">
+                <span class="opt-letter">B</span>
+                -5
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'c')" data-fb="Te confundiste con una resta.">
+                <span class="opt-letter">C</span>
+                -36
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_3">
+            <button class="next-btn" onclick="goToSection(3)">Próxima Misión: Fracciones Básicas →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_4</span> Fracciones Básicas</h2>
+            <h3>Cortando la pizza</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Una fracción es simplemente una división que no has resuelto todavía. El numerador (arriba) dice cuántos pedazos tienes. El denominador (abajo) dice en cuántos pedazos idénticos cortaste la pizza completa.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_4">
+            <h3>🎯 Desafío Lógico 1_4</h3>
+            <p>Si tienes 3/4 de una pizza, ¿cuántos cuartos te faltan para tener la pizza completa (un entero)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'a')" data-fb="¡Excelente bro! 3/4 más 1/4 son 4/4 (1).">
+                <span class="opt-letter">A</span>
+                1/4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'b')" data-fb="Eso sería media pizza extra, tendrías más de una.">
+                <span class="opt-letter">B</span>
+                2/4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'c')" data-fb="Si sumas eso tendrías 6/4 o pizza y media.">
+                <span class="opt-letter">C</span>
+                3/4
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_4">
+            <button class="next-btn" onclick="goToSection(4)">Próxima Misión: Mínimo Común Múltiplo (MCM) →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_5</span> Mínimo Común Múltiplo (MCM)</h2>
+            <h3>El punto de encuentro</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Para sumar fracciones súper raras como 1/3 y 1/4, necesitas que tengan el mismo denominador. El M.C.M. (Mínimo Común Múltiplo) de los denominadores es como encontrar un idioma en común en el que ambas fracciones puedan hablar.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_5">
+            <h3>🎯 Desafío Lógico 1_5</h3>
+            <p>¿Cuál es el múltiplo más pequeño que comparten en sus tablas el 3, el 4 y el 6?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'a')" data-fb="El 4 no cabe en el 6 exacto.">
+                <span class="opt-letter">A</span>
+                6
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'b')" data-fb="¡Lo lograste! El 12 los divide a los tres a la perfección.">
+                <span class="opt-letter">B</span>
+                12
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'c')" data-fb="Sí sirve, pero el mínimo es 12.">
+                <span class="opt-letter">C</span>
+                24
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_5">
+            <button class="next-btn" onclick="goToSection(5)">Próxima Misión: Suma y Resta de Fracciones →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_6">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_6</span> Suma y Resta de Fracciones</h2>
+            <h3>La técnica ninja</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Una vez tienes el número en común abajo o aplicas la técnica de la "carita feliz" (multiplicar en cruz y abajo), restar o sumar fracciones se vuelve pan comido, simplemente ajustas los de arriba y mantienes el de abajo constante.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_6">
+            <h3>🎯 Desafío Lógico 1_6</h3>
+            <p>¿Cuál es el resultado de 1/2 + 1/4?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'a')" data-fb="Sumaste arriba y abajo directamente (¡error gigante!).">
+                <span class="opt-letter">A</span>
+                2/6
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'b')" data-fb="¡Bravo! Un medio son dos cuartos (2/4), más 1/4 son 3/4.">
+                <span class="opt-letter">B</span>
+                3/4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_6', this, 'c')" data-fb="Multiplicaste en vez de sumar.">
+                <span class="opt-letter">C</span>
+                1/8
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_6">
+            <button class="next-btn" onclick="goToSection(6)">Próxima Misión: Multiplicación de Fracciones →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_7">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_7</span> Multiplicación de Fracciones</h2>
+            <h3>Aventura en línea</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Al contrario que la suma de fracciones, en la multiplicación NO tienes que buscar un mínimo común. ¡Es súper directa! Multiplicas el de arriba con el de arriba (numeradores) y el de abajo con el de abajo (denominadores).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_7">
+            <h3>🎯 Desafío Lógico 1_7</h3>
+            <p>Si multiplicas (2/3) × (4/5)... ¿qué número queda en el numerador (la parte alta)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'a')" data-fb="¡Eso es 2 + 4, no por 4!">
+                <span class="opt-letter">A</span>
+                6
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'b')" data-fb="¡Así es Crack! 2 x 4 = 8 arriba, 3 x 5 = 15 abajo.">
+                <span class="opt-letter">B</span>
+                8
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_7', this, 'c')" data-fb="Ese es el denominador (abajo).">
+                <span class="opt-letter">C</span>
+                15
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_7">
+            <button class="next-btn" onclick="goToSection(7)">Próxima Misión: Razones →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_1</span> Razones</h2>
+            <h3>Comparando universos</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Una razón es simplemente comparar dos cantidades con una división. Si en una clase hay 3 chicas por cada 2 chicos, la razón es 3 a 2 (3:2 o 3/2).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_1">
+            <h3>🎯 Desafío Lógico 2_1</h3>
+            <p>En una receta de galletas pones 2 tazas de chispas por cada 5 tazas de harina. Si usas 10 tazas de harina, ¿cuántas tazas de chispas necesitas?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'a')" data-fb="¡Directazo! Multiplicaste ambas partes de la razón (2/5) por 2.">
+                <span class="opt-letter">A</span>
+                4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'b')" data-fb="Eso no cuadra en proporción.">
+                <span class="opt-letter">B</span>
+                5
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'c')" data-fb="Te quedarían rarísimas las galletas.">
+                <span class="opt-letter">C</span>
+                10
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_1">
+            <button class="next-btn" onclick="goToSection(8)">Próxima Misión: Regla de Tres Simple →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_2</span> Regla de Tres Simple</h2>
+            <h3>La herramienta definitiva</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La regla de tres es el arma más útil de todas las matemáticas diarias. Si sabes 3 datos de una proporción directa, puedes descubrir el 4to dato misterioso multiplicando en diagonal y dividiendo por el que sobra.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_2">
+            <h3>🎯 Desafío Lógico 2_2</h3>
+            <p>Si 3 manzanas cuestan 15 pesos. ¿Cuánto costarán 5 manzanas usando la regla de tres simple (5 x 15 / 3)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'a')" data-fb="Suma mal hecha.">
+                <span class="opt-letter">A</span>
+                20 pesos
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'b')" data-fb="¡Asombroso Martín! A 5 pesos cada manzana, 5 × 5 = 25.">
+                <span class="opt-letter">B</span>
+                25 pesos
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'c')" data-fb="Eso costarían 6 manzanas.">
+                <span class="opt-letter">C</span>
+                30 pesos
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_2">
+            <button class="next-btn" onclick="goToSection(9)">Próxima Misión: El rey Porcentaje (%) →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_3</span> El rey Porcentaje (%)</h2>
+            <h3>De a cien</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Un porcentaje es simplemente una fracción elegante que siempre, pero SIEMPRE, tiene como denominador el número 100. Decir que tienes el '50%' de algo es tener 50/100 de eso. ¡O sea, la mitad!</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_3">
+            <h3>🎯 Desafío Lógico 2_3</h3>
+            <p>Si quieres saber cuánto es el 25% de 80, ¿qué fracción equivalente puedes multiplicar por 80 para ser muy rápido en tu mente?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'a')" data-fb="El 50% equivale a 1/2.">
+                <span class="opt-letter">A</span>
+                1/2
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'b')" data-fb="¡Exactamente! El 25% es literalmente dividir a la cuarta parte (1/4). 80 entre 4 es 20.">
+                <span class="opt-letter">B</span>
+                1/4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'c')" data-fb="Ese sería el 20%.">
+                <span class="opt-letter">C</span>
+                1/5
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_3">
+            <button class="next-btn" onclick="goToSection(10)">Próxima Misión: Calculando Descuentos →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_4</span> Calculando Descuentos</h2>
+            <h3>De compras en matemáticas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Si vas a una tienda y un videojuego genial tiene 20% de descuento, en realidad tienes que pagar el 80% del valor total (porque 100% - 20% = 80%). Calcular el 80% a veces es más rápido que calcular el descuento y restarlo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_4">
+            <h3>🎯 Desafío Lógico 2_4</h3>
+            <p>Si un pase de batalla cuesta 1000 Monedas, pero tiene un mágico descuento del 10%. ¿Cuántas monedas vas a usar realmente?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'a')" data-fb="Fallaste por un cerito.">
+                <span class="opt-letter">A</span>
+                90
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'b')" data-fb="Ese es el costo del descuento, no el precio final.">
+                <span class="opt-letter">B</span>
+                100
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'c')" data-fb="¡Justo en el blanco, Martín! Te descuentan 100, pagas 900.">
+                <span class="opt-letter">C</span>
+                900
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_4">
+            <button class="next-btn" onclick="goToSection(11)">Próxima Misión: Variables y Letras →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_1</span> Variables y Letras</h2>
+            <h3>Escondiendo números</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>¿Por qué demonios de repente hay letras en mis matemáticas? Una variable (generalmente 'x' o 'y') no es más que una caja con un número desconocido en su interior esperando ser descubierto.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_1">
+            <h3>🎯 Desafío Lógico 3_1</h3>
+            <p>Si te dicen que en la caja 'x' hay un valor, y 3 veces esa caja es 15 (3x = 15). ¿Qué operación matemática debes usar para encontrar qué hay dentro de la caja 'x'?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'a')" data-fb="Eso daría 18, y 3*18 no es 15.">
+                <span class="opt-letter">A</span>
+                Sumar 3 y 15
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'b')" data-fb="Eso resolvería si la ecuación fuera x + 3 = 15.">
+                <span class="opt-letter">B</span>
+                Restarle 3 a 15
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'c')" data-fb="¡Bravo! Si está multiplicando, pasa al otro lado de la igualdad dividiendo.">
+                <span class="opt-letter">C</span>
+                Dividir 15 entre 3
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_1">
+            <button class="next-btn" onclick="goToSection(12)">Próxima Misión: Términos Semejantes →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_2</span> Términos Semejantes</h2>
+            <h3>Peras con peras, manzanas con manzanas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>En álgebra no puedes sumar cosas distintas juntas. Si tienes 3 peras (3x) y 2 manzanas (2y) y consigues 4 peras más (4x). ¿Qué tienes en tu total en la canasta del mercado mágico?</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_2">
+            <h3>🎯 Desafío Lógico 3_2</h3>
+            <p>Si simplificas unificando cosas iguales la mega-expresión: 5x + 3y - 2x + 4y. ¿Cómo queda al final?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'a')" data-fb="¡Eres un maestro, Martín! 5x - 2x = 3x, y 3y + 4y = 7y.">
+                <span class="opt-letter">A</span>
+                3x + 7y
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'b')" data-fb="Jamás multipliques o juntes variables independientes sin permiso al sumar.">
+                <span class="opt-letter">B</span>
+                10xy
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'c')" data-fb="Sumaste y restaste al revés.">
+                <span class="opt-letter">C</span>
+                7x - y
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_2">
+            <button class="next-btn" onclick="goToSection(13)">Próxima Misión: Balanceando la Balanza →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_3</span> Balanceando la Balanza</h2>
+            <h3>Ecuaciones 101</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Una ecuación con su bonito signo de igual '=' funciona idéntico a una balanza clásica. Lo que le haces a la parte izquierda, TIENES que hacérselo de forma obligatoria a la parte derecha para que no se desarme el cosmos.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_3">
+            <h3>🎯 Desafío Lógico 3_3</h3>
+            <p>En la ecuación '2x + 4 = 10', ¿cuál es el primer paso ideal y obligatorio que harías para empezar a despejar o dejar sola a esa traviesa 'x'?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'a')" data-fb="Si divides directo arruinas el +4.">
+                <span class="opt-letter">A</span>
+                Dividir 10 entre 2
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'b')" data-fb="¡Mente maestra! Sí, sacas el parásito suelto primero. Si restas 4 te queda 2x = 6.">
+                <span class="opt-letter">B</span>
+                Restar 4 en ambos lados (izquierdo y derecho)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'c')" data-fb="Sumar empeoraría todo (2x + 8 = 14).">
+                <span class="opt-letter">C</span>
+                Sumar 4 en ambos lados
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_3">
+            <button class="next-btn" onclick="goToSection(14)">Próxima Misión: In-Ecuaciones Básicas →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_4</span> In-Ecuaciones Básicas</h2>
+            <h3>Mayor y Menor</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>A veces la balanza no está igual, sino más hundida de un lado. Para eso usamos los signos > (mayor) y < (menor). Se parecen a de un cocodrilo: el cocodrilo siempre se come al número o valor más grande.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_4">
+            <h3>🎯 Desafío Lógico 3_4</h3>
+            <p>Si escribo que 'x > 5', ¿Cuál de los siguientes números mágicos PODRÍA perfectamente estar escondido dentro de la caja misteriosa 'x'?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'a')" data-fb="¡Ah! 4 es menor que 5.">
+                <span class="opt-letter">A</span>
+                4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'b')" data-fb="Técnicamente x es MAYOR que 5, no igual a 5.">
+                <span class="opt-letter">B</span>
+                5
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'c')" data-fb="¡Genialidad total! 12 es mayor que 5, el lagarto se lo devora.">
+                <span class="opt-letter">C</span>
+                12
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_4">
+            <button class="next-btn" onclick="goToSection(15)">Próxima Misión: El Círculo →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_1</span> El Círculo</h2>
+            <h3>Radio y Diámetro</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>El círculo es todo un misterio para los mortales. Su centro es vital. La distancia perfecta desde el centro hasta la orilla se llama 'Radio'. Si atraviesas todo el círculo pasando por el centro creando una espada recta de lado a lado... eso es el Diámetro.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_1">
+            <h3>🎯 Desafío Lógico 4_1</h3>
+            <p>Si el Radio (medio viaje al centro) de tu escudo de guerrero es 3 cm... ¿Cuánto mide en su totalidad el Diámetro de tu escudo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'a')" data-fb="Esa es la mitad, no el doble.">
+                <span class="opt-letter">A</span>
+                1.5 cm
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'b')" data-fb="Ese es nuestro viejo amigo Pi, no el diámetro.">
+                <span class="opt-letter">B</span>
+                3.14 cm
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'c')" data-fb="¡Exactamente Martín! El diámetro es siempre Radio × 2.">
+                <span class="opt-letter">C</span>
+                6 cm
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_1">
+            <button class="next-btn" onclick="goToSection(16)">Próxima Misión: El Misterio de Pi (π) →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_2</span> El Misterio de Pi (π)</h2>
+            <h3>El número interminable</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Pi (π = 3.14159...) es uno de los números más alucinantes del universo. Básicamente nos dice cuántas veces cabe caber el diámetro enrollado a lo largo del perímetro externo del mismísimo círculo. ¡Aproximadamente tres veces y un cachito!</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_2">
+            <h3>🎯 Desafío Lógico 4_2</h3>
+            <p>¿La fórmula del Perímetro o Circunferencia del círculo es muy simple usando este número misterioso, cómo es?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'a')" data-fb="Falso. ¡Te falta duplicarlo (π x 2r)!">
+                <span class="opt-letter">A</span>
+                Perímetro = π × Radio
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'b')" data-fb="¡Bingo! O también 2 × π × Radio, es lo mismito.">
+                <span class="opt-letter">B</span>
+                Perímetro = π × Diámetro
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'c')" data-fb="Esa es para rectángulos mi bro.">
+                <span class="opt-letter">C</span>
+                Perímetro = Base × Altura
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_2">
+            <button class="next-btn" onclick="goToSection(17)">Próxima Misión: Área de Círculos →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_3</span> Área de Círculos</h2>
+            <h3>Poniendo baldosas redondas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Una cosa es el borde exterior y otra muy distinta el ÁREA (el espacio que ocupa por dentro tu base de la fuerza galáctica). La fórmula para el área del círculo tiene algo especial: ¡Usamos el Radio pero lo elevamos a su misterioso potencial cuadrado!</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_3">
+            <h3>🎯 Desafío Lógico 4_3</h3>
+            <p>Sabiendo que el Área es (π × Radio²)... Si tu radio fuera 2, ¿cómo quedarían los números?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'a')" data-fb="¡Correcto muchacho! Radio 2 al cuadrado (2×2) es 4, ¡quedando Área = 4π!">
+                <span class="opt-letter">A</span>
+                π × 4
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'b')" data-fb="No elevaste el número al cuadrado.">
+                <span class="opt-letter">B</span>
+                π × 2
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'c')" data-fb="Ahí solo multiplicaste el número por Pi.">
+                <span class="opt-letter">C</span>
+                2 × π
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_3">
+            <button class="next-btn" onclick="goToSection(18)">Próxima Misión: Ángulos →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_4</span> Ángulos</h2>
+            <h3>Rotando por el mundo</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Un giro completo con tu skate en el aire son 360 grados (360°). De igual manera, en la geometría los ángulos agudos son puntudos y cerrados (menos de 90°), y los obtusos son amplios y abiertos (más de 90°).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_4">
+            <h3>🎯 Desafío Lógico 4_4</h3>
+            <p>Todos y absolutamente cada uno de los triángulos normales del universo comparten un superpoder... y es que la suma de todos sus ángulos internos...</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'a')" data-fb="Eso pasa solo el ángulo recto.">
+                <span class="opt-letter">A</span>
+                Es igual a 90 grados
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'b')" data-fb="¡Así es! Si los juntas todos los 3 siempre forman una asombrosa línea media vuelta exacta (180°).">
+                <span class="opt-letter">B</span>
+                Es exactamente 180 grados
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'c')" data-fb="¡Falso! Fíjate bien: Incluso el triángulo pirámide colosal o el chiquito dan 180°.">
+                <span class="opt-letter">C</span>
+                Depende del tamaño gigantesco del triángulo
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_4">
+            <button class="next-btn" onclick="goToSection(19)">Próxima Misión: Volumen de Prismas →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_5</span> Volumen de Prismas</h2>
+            <h3>Matemática en 3D</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Pasamos a la tercera dimensión de Minecraft. Un prisma rectangular (como una gran caja o bloque) se mide en Volumen (espacio interior tridimensional) y la forma más simple en el universo para descubrir su capacidad interior es multiplicar: Base × Altura × Profundidad.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_5">
+            <h3>🎯 Desafío Lógico 4_5</h3>
+            <p>Si construyes una super base de 4 bloques de ancho, 2 de alto y 5 de profundidad. ¿Cuántos bloques necesitaste en total (Volumen total)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'a')" data-fb="Los sumaste, pero para saber el volumen, multiplicas.">
+                <span class="opt-letter">A</span>
+                11 bloques cúbicos
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'b')" data-fb="Multiplicaste 4x5, pero ignoraste la altura bro.">
+                <span class="opt-letter">B</span>
+                20 bloques cúbicos
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'c')" data-fb="¡Eres un dios del 3D Martín! 4 × 2 × 5 te da 40 bloquecitos gloriosos.">
+                <span class="opt-letter">C</span>
+                40 bloques cúbicos
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_5">
+            <button class="next-btn" onclick="showCertificate()">¡Reclamar Recompensa! 🎁</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .then(registration => console.log("SW registrado: ", registration.scope))
+          .catch(err => console.log("SW error registro: ", err));
+      });
+    }
+  </script>
+</body>
+</html>
